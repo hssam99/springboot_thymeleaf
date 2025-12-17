@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/layout}">
+
+<div layout:fragment="content">
+    <h1>Controller에서 보낸 ex01.html 파일</h1>
+    <h3 th:text="${myList}"></h3>
+    <!--th:each-->
+    <div th:each="str, status:${myList}">
+        <p>
+            <span th:text="${status.count}">no</span> :
+            <span th:text="${str}">sample</span>
+        </p>
+    </div>
+    <a href="/ex02?name=jamie&age=20">ex02 → (href)</a>
+    <a th:href="@{/ex02(name='teddy', age='30')}">ex02 → (th:href)</a>
+</div>

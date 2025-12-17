@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/layout}">
+<div layout:fragment="content">
+    <h1>ex03 page</h1>
+    <span th:text="${myStrList}"></span>
+    <div th:each="str:${myStrList}" th:text="${str}"></div>
+    <table>
+        <tr>
+            <th>이름</th>
+            <th>가격</th>
+        </tr>
+        <tr th:each="item: ${myFruitMap}">
+            <td th:text="${item.key}">key</td>
+            <td>₩ [[${item.value}]]</td>
+        </tr>
+    </table>
+    <table>
+        <tr>
+            <th>DRIVER</th>
+            <th>NO.</th>
+        </tr>
+        <tr th:each="item: ${myF1List}">
+            <td>[[${item.name}]]</td>
+            <td th:text="${item.getAge()}"></td>
+        </tr>
+    </table>
+
+    <script th:inline="javascript">
+        const list = [[${myF1List}]];
+        console.log(list);
+    </script>
+</div>

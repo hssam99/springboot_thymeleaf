@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/layout}">
+<div layout:fragment="content">
+    <h1>ex02 page</h1>
+    [[${param.name}]] / [[${param.age}]]
+    [[${std}]]
+    [[${std.name}]] / [[${std.age}]]
+    <!--/ex03으로 이동하는 a 태그 생성-->
+    <a th:href="@{/ex03}">ex03 →</a>
+</div>
